@@ -1,0 +1,105 @@
+openapi: 3.0.3
+info:
+  title: ATN API
+  version: 0.1.0
+servers:
+  - url: https://api.atn.local
+paths:
+  /auth/register:
+    post:
+      summary: Register a user
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RegisterRequest'
+      responses:
+        '201':
+          description: Created
+  /auth/login:
+    post:
+      summary: Login
+      responses:
+        '200':
+          description: OK
+  /creators:
+    post:
+      summary: Create creator profile
+      responses:
+        '201':
+          description: Created
+  /memberships/plans:
+    post:
+      summary: Create membership plan
+      responses:
+        '201':
+          description: Created
+  /memberships/subscribe:
+    post:
+      summary: Subscribe to membership
+      responses:
+        '201':
+          description: Created
+  /community/posts:
+    get:
+      summary: List posts
+      responses:
+        '200':
+          description: OK
+    post:
+      summary: Create post
+      responses:
+        '201':
+          description: Created
+  /community/posts/{postId}/comments:
+    post:
+      summary: Add comment
+      parameters:
+        - in: path
+          name: postId
+          required: true
+          schema:
+            type: string
+      responses:
+        '201':
+          description: Created
+  /commerce/products:
+    post:
+      summary: Create product
+      responses:
+        '201':
+          description: Created
+  /commerce/checkout:
+    post:
+      summary: Create checkout session
+      responses:
+        '201':
+          description: Created
+  /payments/webhooks/{provider}:
+    post:
+      summary: Payment webhook
+      parameters:
+        - in: path
+          name: provider
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: OK
+  /admin/reports:
+    get:
+      summary: List reports
+      responses:
+        '200':
+          description: OK
+components:
+  schemas:
+    RegisterRequest:
+      type: object
+      properties:
+        email:
+          type: string
+        password:
+          type: string
